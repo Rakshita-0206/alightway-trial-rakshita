@@ -1,11 +1,21 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectIntro } from './components/ProjectIntro';
+import { Highlights } from './components/Highlights';
+import { LocationSection } from './components/LocationSection';
+import { Gallery } from './components/Gallery';
+import { FAQSection } from './components/FAQSection';
+import { FinalCTA } from './components/FinalCTA';
+import { Footer } from './components/Footer';
+import { MobileStickyCTA } from './components/MobileStickyCTA';
+import { PrivacyModal } from './components/PrivacyModal';
 
 export function App() {
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+
   const scrollToEnquiry = useCallback(() => {
-    const target = document.getElementById('enquire') ?? document.getElementById('about');
+    const target = document.getElementById('enquire') ?? document.getElementById('contact-cta');
     target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
@@ -23,7 +33,18 @@ export function App() {
       <main id="main-content">
         <Hero onEnquireClick={scrollToEnquiry} />
         <ProjectIntro onEnquireClick={scrollToEnquiry} />
+        <Highlights />
+        <LocationSection />
+        <Gallery />
+        <FAQSection />
+        <div id="contact-cta">
+          <FinalCTA onEnquireClick={scrollToEnquiry} />
+        </div>
       </main>
+
+      <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
+      <MobileStickyCTA onEnquireClick={scrollToEnquiry} />
+      <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </div>
   );
 }

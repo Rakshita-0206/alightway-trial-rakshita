@@ -109,7 +109,7 @@ export function Navbar({ onEnquireClick }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className={`relative text-[13px] font-medium tracking-[0.04em] transition-colors ${
+              className={`relative text-[15px] font-medium tracking-[0.03em] transition-colors ${
                 isScrolled
                   ? 'text-charcoal/85 hover:text-forest'
                   : 'text-cream/90 hover:text-white'
@@ -125,7 +125,7 @@ export function Navbar({ onEnquireClick }: NavbarProps) {
           <button
             type="button"
             onClick={onEnquireClick}
-            className={`hidden cursor-pointer items-center gap-1.5 rounded-full px-5 py-2.5 text-[13px] font-semibold tracking-[0.03em] transition-all duration-200 sm:inline-flex ${
+            className={`hidden cursor-pointer items-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-semibold tracking-[0.03em] transition-all duration-200 sm:inline-flex ${
               isScrolled || isMobileOpen
                 ? 'bg-forest text-cream hover:bg-forest-hover'
                 : 'bg-gold-light text-forest-deep hover:bg-cream'
