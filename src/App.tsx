@@ -1,10 +1,12 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { captureAttribution } from './lib/attribution';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectIntro } from './components/ProjectIntro';
 import { Highlights } from './components/Highlights';
 import { LocationSection } from './components/LocationSection';
 import { Gallery } from './components/Gallery';
+import { EnquirySection } from './components/EnquirySection';
 import { FAQSection } from './components/FAQSection';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
@@ -14,9 +16,23 @@ import { PrivacyModal } from './components/PrivacyModal';
 export function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
+  // Capture utm_source, utm_campaign, utm_content, and fbclid immediately on page load
+  useEffect(() => {
+    captureAttribution();
+  }, []);
+
   const scrollToEnquiry = useCallback(() => {
-    const target = document.getElementById('enquire') ?? document.getElementById('contact-cta');
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const section = document.getElementById('enquire');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Gently focus the first input after smooth scroll finishes without jarring jump
+      window.setTimeout(() => {
+        const nameInput = document.getElementById('enquiry-name');
+        if (nameInput instanceof HTMLInputElement) {
+          nameInput.focus({ preventScroll: true });
+        }
+      }, 650);
+    }
   }, []);
 
   return (
@@ -36,10 +52,9 @@ export function App() {
         <Highlights />
         <LocationSection />
         <Gallery />
+        <EnquirySection />
         <FAQSection />
-        <div id="contact-cta">
-          <FinalCTA onEnquireClick={scrollToEnquiry} />
-        </div>
+        <FinalCTA onEnquireClick={scrollToEnquiry} />
       </main>
 
       <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
